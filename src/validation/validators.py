@@ -1,4 +1,7 @@
 import pandas as pd
+import logging
+
+logger = logging.getLogger(__name__)
 EXPECTED_CUSTOMER_COLUMNS = [
     'customer_id',
     'first_name',
@@ -27,18 +30,7 @@ def validate_schema(df):
     # 4. If there are missing or extra columns,
     #    print the problem and return False
     if missing_columns or extra_columns:
-
-        print("Schema validation failed")
-
-        print("Missing columns:", missing_columns)
-
-        print("Extra columns:", extra_columns)
-
         return False
-
-    # 5. If everything is correct
-    print("Schema validation passed")
-
     return True
 
 REQUIRED_CUSTOMER_COLUMNS = [
@@ -51,12 +43,7 @@ def validate_required_columns(df):
     for column in REQUIRED_CUSTOMER_COLUMNS:
         column_data = df[column]
         if column_data.isna().sum() > 0:
-            print(
-                f"Required field validation failed: "
-                f"{column} contains null values"
-            )
             return False
-    print("Required fields validation passed")
     return True
 
 UNIQUE_CUSTOMER_COLUMNS = [
@@ -68,12 +55,7 @@ def validate_unique_fields(df):
     for column in UNIQUE_CUSTOMER_COLUMNS:
         customer_data = df[column]
         if customer_data.duplicated().sum()>0:
-             print(
-                            f"Unique validation failed: "
-                            f"{column} contains duplicate values"
-                        )
-             return False
-    print("Unique fields validation passed")
+            return False
     return True
 
 def validate_data_types(df):
@@ -82,9 +64,7 @@ def validate_data_types(df):
         errors="coerce"
 )
     if df["signup_date"].isna().sum() > 0:
-        print("Data types validation failed: Invalid date format in signup_date")
         return False
-    print('data types check passed')
     return True
 
 VALID_CUSTOMER_SEGMENTS = {
@@ -97,34 +77,16 @@ VALID_CUSTOMER_SEGMENTS = {
 def validate_business_rules(df):
     invalid_segments = df[~df["customer_segment"].isin(VALID_CUSTOMER_SEGMENTS)]
     if not invalid_segments.empty:
-        print("Business rules validation failed: Invalid customer_segment values found")
-        print(invalid_segments)
         return False
-    print('business rules logic passed')
     return True
 
 def validate_dates(df):
-
-    df["signup_date"] = pd.to_datetime(
-        df["signup_date"],
-        errors="coerce"
-    )
-
     invalid_dates = df[
         df["signup_date"] > pd.Timestamp.today()
     ]
 
     if not invalid_dates.empty:
-
-        print(
-            "Date validation failed: "
-            "signup_date contains future dates"
-        )
-
         return False
-
-    print("Date validation passed")
-
     return True
 
 def validate_customer_data(df):
@@ -135,9 +97,39 @@ def validate_customer_data(df):
     business_valid = validate_business_rules(df)
     date_valid = validate_dates(df)
 
-    if schema_valid == False \
+    if schema_valid:
+        logger.info('Schema validation passed')
+    else:
+        logger.error('Schema validation failed')
+
+    if required_valid:
+        logger.info('Required fields validation passed')
+    else:
+        logger.error('Required fields validation failed')
+
+    if unique_valid:
+        logger.info('Unique fields validation passed')
+    else:
+        logger.error('Unique fields validation failed')
+
+    if datatype_valid:
+        logger.info('Date validation passed')
+    else:
+        logger.error('Date validation failed')
+
+    if business_valid:
+        logger.info('Business rules validation passed')
+    else:
+        logger.error('Business rules validation failed')
+
+    if date_valid:
+        logger.info('Date validation passed')
+    else:
+        logger.error('Date validation passed')
+
+    if  schema_valid == False \
    or required_valid == False \
-   or unique_valid == False \
+    or unique_valid == False \
    or datatype_valid == False \
    or business_valid == False \
    or date_valid == False:
