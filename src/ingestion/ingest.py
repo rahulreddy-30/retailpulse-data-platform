@@ -1,7 +1,7 @@
 from pathlib import Path
 import pandas as pd
 import logging
-from src.validation.validators import validate_customer_data
+from config.datasets import DATASETS
 
 PROCESSED_DIR = Path("data/processed")
 ERROR_DIR = Path("data/error")
@@ -22,7 +22,6 @@ logger = logging.getLogger(__name__)
 
 logger.info('Retail Pulse ingestion pipeline started')
 
-file_path = Path("data/sample/customers.csv")
 
 def validate_input_file(file_path):
 
@@ -44,7 +43,7 @@ def validate_input_file(file_path):
 
     return True
 
-def main():
+def ingest_file(file_path, validator):
     if not validate_input_file(file_path):
         return
     try:
@@ -54,7 +53,7 @@ def main():
         logger.error(f"Failed to read the file{e}")
         return
 
-    result = validate_customer_data(df)
+    result = validator(df)
 
     if result:
         output_path = PROCESSED_DIR / file_path.name
@@ -74,6 +73,23 @@ def main():
     f"Data validation failed. "
     f"Data written to {output_path}"
 )
+
+def main():
+
+    for dataset_name, config in DATASETS.items():
+
+        file_path = Path(config["file_path"])
+
+        validator = config["validator"]
+
+        logger.info(
+            f"Starting ingestion for {dataset_name}"
+        )
+
+        ingest_file(
+            file_path,
+            validator
+        )
 
 if __name__ == '__main__':
     main()

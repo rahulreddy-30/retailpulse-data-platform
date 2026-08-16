@@ -1,0 +1,101 @@
+store_id,store_name,city,state,region
+STORE0001,RetailPulse Store 1,Pune,Maharashtra,West
+STORE0002,RetailPulse Store 2,Pune,Maharashtra,West
+STORE0003,RetailPulse Store 3,Chennai,Tamil Nadu,South
+STORE0004,RetailPulse Store 4,Hyderabad,Telangana,South
+STORE0005,RetailPulse Store 5,Bangalore,Karnataka,South
+STORE0006,RetailPulse Store 6,Jaipur,Rajasthan,North
+STORE0007,RetailPulse Store 7,Hyderabad,Telangana,South
+STORE0008,RetailPulse Store 8,Mumbai,Maharashtra,West
+STORE0009,RetailPulse Store 9,Pune,Maharashtra,West
+STORE0010,RetailPulse Store 10,Chennai,Tamil Nadu,South
+STORE0011,RetailPulse Store 11,Hyderabad,Telangana,South
+STORE0012,RetailPulse Store 12,Kolkata,West Bengal,East
+STORE0013,RetailPulse Store 13,Jaipur,Rajasthan,North
+STORE0014,RetailPulse Store 14,Kochi,Kerala,South
+STORE0015,RetailPulse Store 15,Chennai,Tamil Nadu,South
+STORE0016,RetailPulse Store 16,Bangalore,Karnataka,South
+STORE0017,RetailPulse Store 17,Kochi,Kerala,South
+STORE0018,RetailPulse Store 18,Hyderabad,Telangana,South
+STORE0019,RetailPulse Store 19,Pune,Maharashtra,West
+STORE0020,RetailPulse Store 20,Kolkata,West Bengal,East
+STORE0021,RetailPulse Store 21,Kolkata,West Bengal,East
+STORE0022,RetailPulse Store 22,Jaipur,Rajasthan,North
+STORE0023,RetailPulse Store 23,Kochi,Kerala,South
+STORE0024,RetailPulse Store 24,Hyderabad,Telangana,South
+STORE0025,RetailPulse Store 25,Jaipur,Rajasthan,North
+STORE0026,RetailPulse Store 26,Bangalore,Karnataka,South
+STORE0027,RetailPulse Store 27,Kochi,Kerala,South
+STORE0028,RetailPulse Store 28,Ahmedabad,Gujarat,West
+STORE0029,RetailPulse Store 29,Kolkata,West Bengal,East
+STORE0030,RetailPulse Store 30,Chennai,Tamil Nadu,South
+STORE0031,RetailPulse Store 31,Bangalore,Karnataka,South
+STORE0032,RetailPulse Store 32,Bangalore,Karnataka,South
+STORE0033,RetailPulse Store 33,Kolkata,West Bengal,East
+STORE0034,RetailPulse Store 34,Kochi,Kerala,South
+STORE0035,RetailPulse Store 35,Bangalore,Karnataka,South
+STORE0036,RetailPulse Store 36,Chennai,Tamil Nadu,South
+STORE0037,RetailPulse Store 37,Mumbai,Maharashtra,West
+STORE0038,RetailPulse Store 38,Hyderabad,Telangana,South
+STORE0039,RetailPulse Store 39,Pune,Maharashtra,West
+STORE0040,RetailPulse Store 40,Kolkata,West Bengal,East
+STORE0041,RetailPulse Store 41,Delhi,Delhi,North
+STORE0042,RetailPulse Store 42,Jaipur,Rajasthan,North
+STORE0043,RetailPulse Store 43,Mumbai,Maharashtra,West
+STORE0044,RetailPulse Store 44,Kolkata,West Bengal,East
+STORE0045,RetailPulse Store 45,Delhi,Delhi,North
+STORE0046,RetailPulse Store 46,Ahmedabad,Gujarat,West
+STORE0047,RetailPulse Store 47,Ahmedabad,Gujarat,West
+STORE0048,RetailPulse Store 48,Jaipur,Rajasthan,North
+STORE0049,RetailPulse Store 49,Hyderabad,Telangana,South
+STORE0050,RetailPulse Store 50,Bangalore,Karnataka,South
+STORE0051,RetailPulse Store 51,Kolkata,West Bengal,East
+STORE0052,RetailPulse Store 52,Kolkata,West Bengal,East
+STORE0053,RetailPulse Store 53,Delhi,Delhi,North
+STORE0054,RetailPulse Store 54,Jaipur,Rajasthan,North
+STORE0055,RetailPulse Store 55,Bangalore,Karnataka,South
+STORE0056,RetailPulse Store 56,Mumbai,Maharashtra,West
+STORE0057,RetailPulse Store 57,Kolkata,West Bengal,East
+STORE0058,RetailPulse Store 58,Kolkata,West Bengal,East
+STORE0059,RetailPulse Store 59,Chennai,Tamil Nadu,South
+STORE0060,RetailPulse Store 60,Chennai,Tamil Nadu,South
+STORE0061,RetailPulse Store 61,Chennai,Tamil Nadu,South
+STORE0062,RetailPulse Store 62,Hyderabad,Telangana,South
+STORE0063,RetailPulse Store 63,Jaipur,Rajasthan,North
+STORE0064,RetailPulse Store 64,Kolkata,West Bengal,East
+STORE0065,RetailPulse Store 65,Bangalore,Karnataka,South
+STORE0066,RetailPulse Store 66,Hyderabad,Telangana,South
+STORE0067,RetailPulse Store 67,Chennai,Tamil Nadu,South
+STORE0068,RetailPulse Store 68,Bangalore,Karnataka,South
+STORE0069,RetailPulse Store 69,Mumbai,Maharashtra,West
+STORE0070,RetailPulse Store 70,Hyderabad,Telangana,South
+STORE0071,RetailPulse Store 71,Delhi,Delhi,North
+STORE0072,RetailPulse Store 72,Hyderabad,Telangana,South
+STORE0073,RetailPulse Store 73,Ahmedabad,Gujarat,West
+STORE0074,RetailPulse Store 74,Kolkata,West Bengal,East
+STORE0075,RetailPulse Store 75,Mumbai,Maharashtra,West
+STORE0076,RetailPulse Store 76,Ahmedabad,Gujarat,West
+STORE0077,RetailPulse Store 77,Ahmedabad,Gujarat,West
+STORE0078,RetailPulse Store 78,Pune,Maharashtra,West
+STORE0079,RetailPulse Store 79,Kochi,Kerala,South
+STORE0080,RetailPulse Store 80,Jaipur,Rajasthan,North
+STORE0081,RetailPulse Store 81,Mumbai,Maharashtra,West
+STORE0082,RetailPulse Store 82,Pune,Maharashtra,West
+STORE0083,RetailPulse Store 83,Jaipur,Rajasthan,North
+STORE0084,RetailPulse Store 84,Jaipur,Rajasthan,North
+STORE0085,RetailPulse Store 85,Bangalore,Karnataka,South
+STORE0086,RetailPulse Store 86,Pune,Maharashtra,West
+STORE0087,RetailPulse Store 87,Kolkata,West Bengal,East
+STORE0088,RetailPulse Store 88,Hyderabad,Telangana,South
+STORE0089,RetailPulse Store 89,Jaipur,Rajasthan,North
+STORE0090,RetailPulse Store 90,Chennai,Tamil Nadu,South
+STORE0091,RetailPulse Store 91,Pune,Maharashtra,West
+STORE0092,RetailPulse Store 92,Kochi,Kerala,South
+STORE0093,RetailPulse Store 93,Pune,Maharashtra,West
+STORE0094,RetailPulse Store 94,Hyderabad,Telangana,South
+STORE0095,RetailPulse Store 95,Kochi,Kerala,South
+STORE0096,RetailPulse Store 96,Ahmedabad,Gujarat,West
+STORE0097,RetailPulse Store 97,Pune,Maharashtra,West
+STORE0098,RetailPulse Store 98,Mumbai,Maharashtra,West
+STORE0099,RetailPulse Store 99,Pune,Maharashtra,West
+STORE0100,RetailPulse Store 100,Pune,Maharashtra,West

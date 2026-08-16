@@ -137,3 +137,86 @@ def validate_customer_data(df):
         return False
 
     return True
+
+EXPECTED_PRODUCT_COLUMNS = [
+    'product_id',
+    'product_name',
+    'category',
+    'subcategory',
+    'brand',
+    'price',
+    'cost'
+]
+
+
+def validate_product_data(df):
+    actual_columns = df.columns.tolist()
+    missing_columns = set(EXPECTED_PRODUCT_COLUMNS) - set(actual_columns)
+    extra_columns = set(actual_columns) - set(EXPECTED_PRODUCT_COLUMNS)
+
+    if missing_columns or extra_columns:
+        return False
+    return True
+
+
+EXPECTED_STORE_COLUMNS = [
+    'store_id',
+    'store_name',
+    'city',
+    'state',
+    'region'
+]
+
+def validate_store_schema(df):
+    actual_columns = df.columns.tolist()
+    missing_columns = set(EXPECTED_STORE_COLUMNS) - set(actual_columns)
+    extra_columns = set(actual_columns) - set(EXPECTED_STORE_COLUMNS)
+
+    if missing_columns or extra_columns:
+        return False
+    return True
+
+def validate_store_required_fields(df):
+    required_columns = ['store_id', 'store_name', 'city', 'state', 'region']
+    for column in required_columns:
+        if column not in df.columns or df[column].isnull().any():
+            return False
+    return True
+
+UNIQUE_STORE_COLUMNS = ['store_id']
+def validate_store_unique_fields(df):
+    for column in UNIQUE_STORE_COLUMNS:
+        store_data = df[column]
+        if store_data.duplicated().sum()>0:
+            return False
+    return True
+
+def validate_store_data(df):
+    schema_validation = validate_store_schema(df)
+    required_fields_validation = validate_store_required_fields(df)
+    unique_fields_validation = validate_store_unique_fields(df)
+
+    logger.info('Store validation has started')
+
+    if schema_validation:
+        logger.info('Store Schema validation has passed')
+    else:
+        logger.error('Store Schema validation has failed')
+
+    if required_fields_validation:
+        logger.info('Required fields validation has passed')
+    else:
+        logger.error('Required fields validation has failed')
+
+    if unique_fields_validation:
+        logger.info('Unique fields validation has passed')
+    else:
+        logger.error('Unique fields validation has failed')
+
+    if schema_validation == False \
+        or schema_validation == False \
+        or unique_fields_validation == False:
+        return False
+    
+    return True
+
