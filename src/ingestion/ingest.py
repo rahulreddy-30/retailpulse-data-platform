@@ -38,8 +38,8 @@ def validate_input_file(file_path):
         logger.warning('Input file is empty')
 
         return False
-
-    logger.info("Input file validation passed")
+    path_obj = Path(file_path)
+    logger.info(f"Input file validation passed for {path_obj.stem}")
 
     return True
 
