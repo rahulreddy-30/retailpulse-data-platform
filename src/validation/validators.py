@@ -357,7 +357,7 @@ EXPECTED_ORDER_ITEMS_COLUMNS = [
 ]
 
 def order_items_schema(df):
-    actual_columns = df.columns().tolist()
+    actual_columns = df.columns.tolist()
     missing_columns = set(EXPECTED_ORDER_ITEMS_COLUMNS) - set(actual_columns)
     extra_columns = set(actual_columns) - set(EXPECTED_ORDER_ITEMS_COLUMNS)
 
@@ -386,9 +386,279 @@ UNIQUE_ORDER_ITEMS_COLUMNS =[
 ]
 
 def unique_order_items_columns(df):
-    for column in unique_order_items_columns:
+    for column in UNIQUE_ORDER_ITEMS_COLUMNS:
         column_data = df[column]
         if column_data.duplicated().sum()>0:
             return False
     return True
+
+def business_rules_order_items(df):
+    if (df['quantity'] <= 0).any():
+        return False
+    if (df['unit_price'] <= 0).any():
+        return False
+    if (df['discount'] < 0).any():
+        return False
+    if not df['discount'].between(0, 1).all():
+        return False
+    return True
+
+def validate_order_items_data(df):
+    schema_valid = order_items_schema(df)
+    required_valid = required_order_items_columns(df)
+    unique_valid = unique_order_items_columns(df)
+    business_valid = business_rules_order_items(df)
+
+    if schema_valid:
+        logger.info('Order Items Schema validation passed')
+    else:
+        logger.error('Order Items Schema validation failed')
+
+    if required_valid:
+        logger.info('Order Items Required fields validation passed')
+    else:
+        logger.error('Order Items Required fields validation failed')
+
+    if unique_valid:
+        logger.info('Order Items Unique fields validation passed')
+    else:
+        logger.error('Order Items Unique fields validation failed')
+
+    if business_valid:
+        logger.info('Order Items Business rules validation passed')
+    else:
+        logger.error('Order Items Business rules validation failed')
+
+    if  schema_valid == False \
+       or required_valid == False \
+       or unique_valid == False \
+         or business_valid == False:
+          return False
+    return True
+
+#['WALLET' 'CREDIT_CARD' 'NET_BANKING' 'DEBIT_CARD' 'UPI']
+#['SUCCESS' 'FAILED' 'PENDING']
+
+EXPECTED_PAYMENT_COLUMNS = [
+    'payment_id',
+    'order_id',
+    'payment_date',
+    'payment_method',
+    'payment_status',
+    'amount'
+]
+
+def validate_payment_schema(df):
+    actual_columns = df.columns.tolist()
+    missing_columns = set(EXPECTED_PAYMENT_COLUMNS) - set(actual_columns)
+    extra_columns = set(actual_columns) - set(EXPECTED_PAYMENT_COLUMNS)
+
+    if missing_columns or extra_columns:
+        return False
+    return True
+
+REQUIRED_PAYMENT_COLUMNS = [
+    'payment_id',
+    'order_id',
+    'payment_date',
+    'payment_method',
+    'payment_status',
+    'amount'
+]
+
+def validate_payment_required_fields(df):
+    for column in REQUIRED_PAYMENT_COLUMNS:
+        column_data = df[column]
+        if column_data.isna().sum() > 0:
+            return False
+    return True
+
+UNIQUE_PAYMENT_COLUMNS = [
+    'payment_id'
+]
+
+def validate_payment_unique_fields(df):
+    for column in UNIQUE_PAYMENT_COLUMNS:
+        column_data = df[column]
+        if column_data.duplicated().sum()>0:
+            return False
+    return True
+
+valid_payment_methods = ['WALLET', 'CREDIT_CARD', 'NET_BANKING', 'DEBIT_CARD', 'UPI']
+valid_payment_statuses = ['SUCCESS', 'FAILED', 'PENDING']
+
+def validate_payment_business_rules(df):
+    if (df['amount'] <= 0).any():
+        return False
+    if not df['payment_method'].isin(valid_payment_methods).all():
+        return False
+    if not df['payment_status'].isin(valid_payment_statuses).all():
+        return False
+    return True
+
+def validate_payment_dates(df):
+    df["payment_date"] = pd.to_datetime(
+            df["payment_date"],
+            errors="coerce"
+    )
+    if df["payment_date"].isna().sum() > 0:
+        return False
+
+    invalid_dates = df[
+            df["payment_date"] > pd.Timestamp.today()
+        ]
+    if not invalid_dates.empty:
+        return False
+    return True
+
+
+def validate_payment_data(df):
+    schema_valid = validate_payment_schema(df)
+    required_valid = validate_payment_required_fields(df)
+    unique_valid = validate_payment_unique_fields(df)
+    business_valid = validate_payment_business_rules(df)
+    date_valid = validate_payment_dates(df)
+
+    if schema_valid:
+        logger.info('Payment Schema validation passed')
+    else:
+        logger.error('Payment Schema validation failed')
+
+    if required_valid:
+        logger.info('Payment Required fields validation passed')
+    else:
+        logger.error('Payment Required fields validation failed')
+
+    if unique_valid:
+        logger.info('Payment Unique fields validation passed')
+    else:
+        logger.error('Payment Unique fields validation failed')
+
+    if business_valid:
+        logger.info('Payment Business rules validation passed')
+    else:
+        logger.error('Payment Business rules validation failed')
+
+    if date_valid:
+        logger.info('Payment Date validation passed')
+    else:
+        logger.error('Payment Date validation failed')
+
+    if  schema_valid == False \
+       or required_valid == False \
+       or unique_valid == False \
+        or business_valid == False \
+        or date_valid == False:
+            return False
+    return True
+
+
+EXPECTED_RETURN_COLUMNS = [
+    "return_id",
+    "order_id",
+    "product_id",
+    "return_date",
+    "return_reason",
+    "refund_amount"
+]
+
+def validate_return_schema(df):
+    actual_columns = df.columns.tolist()
+    missing_columns = set(EXPECTED_RETURN_COLUMNS) - set(actual_columns)
+    extra_columns = set(actual_columns) - set(EXPECTED_RETURN_COLUMNS)
+
+    if missing_columns or extra_columns:
+        return False
+    return True
+
+REQUIRED_RETURN_COLUMNS = [
+    "return_id",
+    "order_id",
+    "product_id",
+    "return_date",
+    "return_reason",
+    "refund_amount"
+]
+
+def validate_return_required_fields(df):
+    for column in REQUIRED_RETURN_COLUMNS:
+        column_data = df[column]
+        if column_data.isna().sum() > 0:
+            return False
+    return True
+
+UNIQUE_RETURN_COLUMNS = [
+    "return_id"
+]
+
+def validate_return_unique_fields(df):
+    for column in UNIQUE_RETURN_COLUMNS:
+        column_data = df[column]
+        if column_data.duplicated().sum() > 0:
+            return False
+    return True
+
+valid_return_reasons = ['DAMAGED', 'OTHER', 'WRONG_ITEM', 'NOT_SATISFIED', 'SIZE_ISSUE']
+
+def validate_return_business_rules(df):
+    if (df['refund_amount'] <= 0).any():
+        return False
+    if not df['return_reason'].isin(valid_return_reasons).all():
+        return False
+    return True
+
+def validate_return_dates(df):
+    df["return_date"] = pd.to_datetime(
+            df["return_date"],
+            errors="coerce"
+    )
+    if df["return_date"].isna().sum() > 0:
+        return False
+    if df['return_date'].max() > pd.Timestamp.today():
+        return False    
+    return True
+
+
+
+def validate_return_data(df):
+    schema_valid = validate_return_schema(df)
+    required_valid = validate_return_required_fields(df)
+    unique_valid = validate_return_unique_fields(df)
+    business_valid = validate_return_business_rules(df)
+    dates_valid = validate_return_dates(df)
+
+    if schema_valid:
+        logger.info('Return Schema validation passed')
+    else:
+        logger.error('Return Schema validation failed')
+
+    if required_valid:
+        logger.info('Return Required fields validation passed')
+    else:
+        logger.error('Return Required fields validation failed')
+
+    if unique_valid:
+        logger.info('Return Unique fields validation passed')
+    else:
+        logger.error('Return Unique fields validation failed')
+
+    if business_valid:
+        logger.info('Return Business rules validation passed')
+    else:
+        logger.error('Return Business rules validation failed')
+
+    if dates_valid:
+        logger.info('Return Dates validation passed')
+    else:
+        logger.error('Return Dates validation failed')
+    
+
+    if  schema_valid == False \
+       or required_valid == False \
+       or unique_valid == False \
+        or business_valid == False \
+        or dates_valid == False:
+            return False
+    return True
+
 
